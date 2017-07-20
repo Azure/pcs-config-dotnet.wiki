@@ -46,18 +46,27 @@ The request body should be the image binary. Service will save the image and hea
 
 Returns 200 OK and the upload logo image, with header "content-type"
 
-# Get device group list
+# Get all device group definitions
 
-`GET /v1/devicegrouplist`
+`GET /v1/devicegroups`
 
 **Response**
 
-Returns 200 OK and the group list object:
+Returns 200 OK and the group definitions:
 ```
 [
   {
     "id": ...
     "displayName": ...
+    "clauses": [
+      {
+        "key": ...
+        "operator": ...
+        "value": ...
+      },
+      ...
+    ],
+    "etag": ...
   },
   ...
 ]
@@ -65,13 +74,14 @@ Returns 200 OK and the group list object:
 
 # Get single device group definition
 
-`GET /v1/devicegroups/{groupId}`
+`GET /v1/devicegroups/{id}`
 
 **Response**
 
 Returns 200 OK and the definition object
 ```
 {
+  "id": ...
   "displayName": ...
   "clauses": [
     {
@@ -91,13 +101,14 @@ The `value` field could be any primitive type: `string`, `number`, `Boolean`, or
 
 If the given group ID does not exist, it returns 404 NotFound
 
-# Upsert single device group definition
+# Add single device group definition
 
-`PUT /v1/devicegroups/{groupId}`
+`POST /v1/devicegroups`
 
 The request body should be definition object:
 ```
 {
+  "id": <auto generated id>
   "displayName": ...
   "clauses": [
     {
@@ -113,11 +124,38 @@ The request body should be definition object:
 
 **Response**
 
-If and only if the given group ID does not exist or the `etag` matches existing one, it upserts the group definition, returns 200 OK and the new definition object. Otherwise, it returns 409 Conflict.
+Returns 200 OK and the new definition object.
+
+# Update single device group definition
+
+`PUT /v1/devicegroups/{id}`
+
+The request body should be definition object:
+```
+{
+  "id": ...
+  "displayName": ...
+  "clauses": [
+    {
+      "key": ...
+      "operator": ...
+      "value": ...
+    },
+    ...
+  ],
+  "etag": ...
+}
+```
+
+**Response**
+
+If the given group ID does not exist, it returns 404 NotFound.
+If the etag does not match existing one, it returns 409 Conflict.
+Otherwise, it returns 200 OK and updated definition object.
 
 # Delete device group
 
-`DELETE /v1/devicegroups/{groupId}`
+`DELETE /v1/devicegroups/{id}`
 
 **Response**
 
