@@ -105,10 +105,9 @@ If the given group ID does not exist, it returns 404 NotFound
 
 `POST /v1/devicegroups`
 
-The request body should be definition object:
+The request body should be definition object (except for field `id`):
 ```
 {
-  "id": <auto generated id>
   "displayName": ...
   "clauses": [
     {
@@ -124,7 +123,7 @@ The request body should be definition object:
 
 **Response**
 
-Returns 200 OK and the new definition object.
+Returns 200 OK and the new definition object, with auto generated `id`
 
 # Update single device group definition
 
