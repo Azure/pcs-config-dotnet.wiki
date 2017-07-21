@@ -59,7 +59,7 @@ Returns 200 OK and the group definitions:
     {
       "id": ...
       "displayName": ...
-      "clauses": [
+      "conditions": [
         {
           "key": ...
           "operator": ...
@@ -93,7 +93,7 @@ Returns 200 OK and the definition object
 {
   "id": ...
   "displayName": ...
-  "clauses": [
+  "conditions": [
     {
       "key": ...
       "operator": ...
@@ -109,7 +109,11 @@ Returns 200 OK and the definition object
 }
 ```
 
+_Note: Currently, `conditions` is an array of comparison expressions. It may be extended to other formats later, such as a plain SQL condition, like `tags.location = 'beijing'`_
+
 The `operator` field could be one of strings below: `EQ`, `NE`, `LT`, `GT`, `LE`, `GE`, `IN`
+
+_Note: actual symbols (such as `<=`) were not used here to avoid any potential escaping efforts_
 
 The `value` field could be any primitive type: `string`, `number`, `Boolean`, or array of primitive type (only for operator `IN`)
 
@@ -123,7 +127,7 @@ The request body should be definition object (except for field `id`):
 ```
 {
   "displayName": ...
-  "clauses": [
+  "conditions": [
     {
       "key": ...
       "operator": ...
