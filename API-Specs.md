@@ -1,4 +1,4 @@
-# Get solution settings
+# Get whole solution settings
 
 `GET /v1/solution/settings`
 
@@ -9,12 +9,12 @@ Returns 200 OK and the solution setting object
 The default setting object is:
 ```
 {
-  "Name": "My Solution"
-  "Description": "My Solution Description"
+  "name": "My Solution",
+  "description": "My Solution Description"
 }
 ```
 
-# Set solution settings
+# Set whole solution settings
 
 `PUT /v1/solution/settings`
 
@@ -54,22 +54,32 @@ Returns 200 OK and the upload logo image, with header "content-type"
 
 Returns 200 OK and the group definitions:
 ```
-[
-  {
-    "id": ...
-    "displayName": ...
-    "clauses": [
-      {
-        "key": ...
-        "operator": ...
-        "value": ...
-      },
-      ...
-    ],
-    "etag": ...
-  },
-  ...
-]
+{
+  "items“: [
+    {
+      "id": ...
+      "displayName": ...
+      "clauses": [
+        {
+          "key": ...
+          "operator": ...
+          "value": ...
+        },
+        ...
+      ],
+      "etag": ...,
+      "$metadata": {
+        "$type": "DeviceGroup;1",
+	"$url": "/v1/devicegroups/{id}"
+      }
+    },
+    ...
+  ],
+  "$metadata": {
+    "$type": "DeviceGroupList;1",
+    "$url": "/v1/devicesgroups"
+  }
+}
 ```
 
 # Get single device group definition
@@ -91,7 +101,11 @@ Returns 200 OK and the definition object
     },
     ...
   ],
-  "etag": ...
+  "etag": ....,
+  "$metadata": {
+    "$type": "DeviceGroup;1",
+    "$url": "/v1/devicegroups/{id}"
+  }
 }
 ```
 
@@ -117,7 +131,11 @@ The request body should be definition object (except for field `id`):
     },
     ...
   ],
-  "etag": ...
+  "etag": ...,
+  "$metadata": {
+    "$type": "DeviceGroup;1",
+    "$url": "/v1/devicegroups/{id}"
+  }
 }
 ```
 
