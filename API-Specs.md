@@ -1,6 +1,6 @@
 # Get whole solution settings
 
-`GET /v1/solution/settings`
+`GET /v1/solution-settings`
 
 **Response**
 
@@ -16,7 +16,7 @@ The default setting object is:
 
 # Set whole solution settings
 
-`PUT /v1/solution/settings`
+`PUT /v1/solution-settings`
 
 The request body could be any JSON object
 
