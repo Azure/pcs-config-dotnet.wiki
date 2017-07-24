@@ -26,9 +26,7 @@ Returns 200 OK and the new solution setting object
 
 # Get the solution logo
 
-`GET /v1/solution/logos/{slotName}`
-
-The slotName could be any string. For example, front-end could use "formal" for formal log, and  "preview" for preview logo.
+`GET /v1/solution/logo`
 
 **Response**
 
@@ -38,7 +36,7 @@ If no customer logo uploaded to given slot, it returns the default logo
 
 # Upload the solution logo
 
-`PUT /v1/solution/logos/{slotName}`
+`PUT /v1/solution/logo`
 
 The request body should be the image binary. Service will save the image and header `content-type` to storage, and return them for later GET request.
 
