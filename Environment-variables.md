@@ -6,4 +6,8 @@ The public TCP port. Example value: `8003`
 
 # PCS_STORAGEADAPTER_WEBSERVICE_URL
 
-The service URL of underlying micro-service (Storage Adapter). Example value: `http://127.0.0.1:8002/v1`
+The service URL of underlying micro-service (Storage Adapter). Example value: `http://127.0.0.1:9022/v1`
+
+# PCS_AUTH_WEBSERVICE_URL
+
+The service URL of underlying micro-service (Authentication). Example value: `http://127.0.0.1:8004/v1`
