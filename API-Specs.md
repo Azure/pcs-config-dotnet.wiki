@@ -139,7 +139,7 @@ If the given group ID does not exist, it returns 404 NotFound
 
 `POST /v1/devicegroups`
 
-The request body should be definition object (except for field `id`):
+The request body should be definition object contains only `displayName` and `conditions`:
 ```
 {
   "displayName": ...
@@ -150,12 +150,7 @@ The request body should be definition object (except for field `id`):
       "value": ...
     },
     ...
-  ],
-  "etag": ...,
-  "$metadata": {
-    "$type": "DeviceGroup;1",
-    "$url": "/v1/devicegroups/{id}"
-  }
+  ]
 }
 ```
 
@@ -167,10 +162,9 @@ Returns 200 OK and the new definition object, with auto generated `id`
 
 `PUT /v1/devicegroups/{id}`
 
-The request body should be definition object:
+The request body should be the definition object with `etag`:
 ```
 {
-  "id": ...
   "displayName": ...
   "conditions": [
     {
