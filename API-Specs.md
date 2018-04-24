@@ -30,19 +30,19 @@ Returns 200 OK and the new solution setting object
 
 **Response**
 
-Returns 200 OK and the image binary, with header `content-type`
+Returns 200 OK and the image binary, with header `content-type`. May also include header `Name` which stores Application Name.
 
-If no customer logo uploaded to given slot, it returns the default logo
+If no customer logo or application name is uploaded to given slot, it returns the default logo and name. Will also include header 'IsDefault' indicating if response is default response.
 
 # Upload the solution logo
 
 `PUT /v1/solution-settings/logo`
 
-The request body should be the image binary. Service will save the image and header `content-type` to storage, and return them for later GET request.
+The request body should be the image binary (can be empty to not replace logo). Service will save the image and header `content-type` to storage, and return them for later GET request. Can also add header `Name` which will be saved as application name.
 
 **Response**
 
-Returns 200 OK and the upload logo image, with header "content-type"
+Returns 200 OK and the upload logo image, with headers "content-type" and "name" (optional).
 
 # Get individual user settings
 
